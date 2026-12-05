@@ -15,8 +15,9 @@ for demo in demos:
         my_msgs = events[events["user_name"] == username]
         print(my_msgs)
         html = my_msgs.to_html()
-        html_filename = demo.replace(".dem", ".html")
-        with open("html_reports\\" + html_filename, "w") as f:
+        html_filepath = Path("html_reports\\" + demo.replace(".dem", ".html"))
+        html_filepath.parent.mkdir(exist_ok=True, parents=True)
+        with open(html_filepath, "w") as f:
             f.write(html)
     except:
         print("an error occured due to a faulty/empty demo file.")
